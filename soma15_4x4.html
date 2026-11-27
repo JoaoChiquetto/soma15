@@ -1,0 +1,158 @@
+<!DOCTYPE html>
+<html lang="pt-BR">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Jogo Soma 10</title>
+    <link rel="stylesheet" href="mystyle.css">
+
+    <style>
+        footer {
+            position: fixed;
+            bottom: 0;
+            width: 100%;
+            background-color: rgba(255, 255, 255, 0);
+            text-align: center;
+            padding: 10px 0;
+        }
+        body {
+            background-color: lightcyan;
+            font-family: Arial, sans-serif;
+            margin: 24px;
+        }
+
+        table {
+            border: 3px solid black;
+            border-collapse: collapse;
+            margin-bottom: 10px;
+        }
+
+        td {
+            padding: 5px;
+        }
+
+        /* bordinhas dos quadrados, LA ELE! */
+        td:nth-child(2) {
+            border-right: 3px solid black;
+        }
+
+        tr:nth-child(2) td {
+            border-bottom: 3px solid black;
+        }
+
+        input {
+            width: 50px;
+            text-align: center;
+        }
+
+        #resposta {
+            font-family: inherit;
+            white-space: pre-wrap;
+        }
+    </style>
+</head>
+<body>
+    <h1>Jogo Soma 10</h1>
+    <p>Preencha todas as casas. Cada linha, coluna e quadrante deve somar 10.</p>
+
+    <form id="jogo" onsubmit="verificar(); return false;" onreset="limparResposta()">
+        <table aria-label="Tabuleiro do Soma 10">
+            <tr>
+                <td><input type="number" step="any" required aria-label="Linha 1, coluna 1"></td>
+                <td><input type="number" step="any" required aria-label="Linha 1, coluna 2"></td>
+                <td><input type="number" step="any" required aria-label="Linha 1, coluna 3"></td>
+                <td><input type="number" step="any" required aria-label="Linha 1, coluna 4"></td>
+            </tr>
+            <tr>
+                <td><input type="number" step="any" required aria-label="Linha 2, coluna 1"></td>
+                <td><input type="number" step="any" required aria-label="Linha 2, coluna 2"></td>
+                <td><input type="number" step="any" required aria-label="Linha 2, coluna 3"></td>
+                <td><input type="number" step="any" required aria-label="Linha 2, coluna 4"></td>
+            </tr>
+            <tr>
+                <td><input type="number" step="any" required aria-label="Linha 3, coluna 1"></td>
+                <td><input type="number" step="any" required aria-label="Linha 3, coluna 2"></td>
+                <td><input type="number" step="any" required aria-label="Linha 3, coluna 3"></td>
+                <td><input type="number" step="any" required aria-label="Linha 3, coluna 4"></td>
+            </tr>
+            <tr>
+                <td><input type="number" step="any" required aria-label="Linha 4, coluna 1"></td>
+                <td><input type="number" step="any" required aria-label="Linha 4, coluna 2"></td>
+                <td><input type="number" step="any" required aria-label="Linha 4, coluna 3"></td>
+                <td><input type="number" step="any" required aria-label="Linha 4, coluna 4"></td>
+            </tr>
+        </table>
+
+        <button type="reset">Limpar</button>
+        <button type="submit">Enviar</button>
+    </form>
+
+    <pre id="resposta" aria-live="polite"></pre>
+
+    <script>
+        function verificar() {
+            let campos = document.querySelectorAll("#jogo input");
+            let numeros = [];
+            let somas = [];
+            let nomes = [];
+
+            for (let i = 0; i < campos.length; i++) {
+                numeros[i] = campos[i].valueAsNumber;
+            }
+
+            // quadradinho vao de 0 a 15
+            for (let i = 0; i < 4; i++) {
+                let inicio = i * 4;
+                let linha = numeros[inicio] + numeros[inicio + 1]
+                          + numeros[inicio + 2] + numeros[inicio + 3];
+                let coluna = numeros[i] + numeros[i + 4]
+                           + numeros[i + 8] + numeros[i + 12];
+
+                somas.push(linha, coluna);
+                nomes.push("Linha " + (i + 1), "Coluna " + (i + 1));
+            }
+
+            somas.push(numeros[0] + numeros[1] + numeros[4] + numeros[5]);
+            nomes.push("Quadrante superior esquerdo");
+
+            somas.push(numeros[2] + numeros[3] + numeros[6] + numeros[7]);
+            nomes.push("Quadrante superior direito");
+
+            somas.push(numeros[8] + numeros[9] + numeros[12] + numeros[13]);
+            nomes.push("Quadrante inferior esquerdo");
+
+            somas.push(numeros[10] + numeros[11] + numeros[14] + numeros[15]);
+            nomes.push("Quadrante inferior direito");
+
+            let erros = 0;
+            let resultado = "";
+
+            for (let i = 0; i < somas.length; i++) {
+            
+                if (Math.abs(somas[i] - 10) < 0.000000001) {
+                    resultado += nomes[i] + " somou 10.\n";
+                } else {
+                    resultado += nomes[i] + " somou " + somas[i] + ". Deve somar 10.\n";
+                    erros++;
+                }
+            }
+
+            let mensagem = "Parabéns! Todas as somas deram 10.";
+
+            if (erros > 0) {
+                mensagem = "Tente novamente!";
+            }
+
+            document.getElementById("resposta").textContent = mensagem + "\n\n" + resultado;
+        }
+
+        function limparResposta() {
+            document.getElementById("resposta").textContent = "";
+        }
+    </script>
+    <br><br><br><br><br><br><br><br><br><br><br><br>
+
+  <footer><h1> Programação WEB I - João Pedro Chiquetto</h1></footer>
+    
+</body>
+</html>
